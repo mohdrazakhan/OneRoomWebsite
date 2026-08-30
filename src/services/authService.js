@@ -4,6 +4,10 @@ import { auth } from '../config/firebase';
 const googleProvider = new GoogleAuthProvider();
 
 export const signInWithGoogle = async () => {
+    if (!auth) {
+        console.warn("Auth is not initialized. Running in offline/mockup mode.");
+        return null;
+    }
     try {
         const result = await signInWithPopup(auth, googleProvider);
         return result.user;
@@ -14,6 +18,10 @@ export const signInWithGoogle = async () => {
 };
 
 export const logout = async () => {
+    if (!auth) {
+        console.warn("Auth is not initialized. Running in offline/mockup mode.");
+        return;
+    }
     try {
         await signOut(auth);
     } catch (error) {

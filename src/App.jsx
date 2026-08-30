@@ -4,6 +4,7 @@ import './App.css'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import ChatWidget from './components/ChatWidget'
+import { Analytics } from '@vercel/analytics/react'
 
 import Home from './pages/Home'
 import FeaturesPage from './pages/FeaturesPage'
@@ -84,6 +85,7 @@ function App() {
       </Routes>
       <Footer />
       <ChatWidget show={showChat} onToggle={() => setShowChat(!showChat)} />
+      <Analytics />
     </div>
   )
 }
