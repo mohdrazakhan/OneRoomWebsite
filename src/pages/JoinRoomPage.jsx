@@ -10,41 +10,45 @@ const JoinRoomPage = () => {
     useEffect(() => {
         if (!roomId) return
 
-        // 1. Try to open the app
-        const appScheme = `oneroom://join/${roomId}`
+        const appScheme = `oneroom://join/${encodeURIComponent(roomId)}`
         const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.oneroom.app&hl=en'
+        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+        const isAndroid = /Android/i.test(navigator.userAgent)
 
-        const startTime = Date.now()
+        let cancelled = false
+        const onVisibilityChange = () => {
+            if (document.hidden) {
+                cancelled = true
+            }
+        }
+        document.addEventListener('visibilitychange', onVisibilityChange)
 
-        // Attempt to open the app
+        // 1. Try to open the installed app via custom scheme
         window.location.href = appScheme
 
-        // 2. Fallback check
+        // 2. If the app did not open, show download & auto-redirect Android to Play Store
         const timer = setTimeout(() => {
-            const elapsed = Date.now() - startTime
+            if (cancelled || document.hidden) return
 
-            // If the user is still here after ~2.5s, the app likely didn't open
-            if (elapsed < 3000) {
-                setStatus('App not installed?')
-                setShowDownload(true)
-
-                // Optional: Auto-redirect to store after another delay?
-                // For better UX, let them click the button or redirect after another short delay
-                // setTimeout(() => {
-                //     window.location.href = playStoreUrl
-                // }, 2000)
-            }
-        }, 2500)
-
-        // iOS detection for specific message
-        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-            setTimeout(() => {
+            if (isIOS) {
                 setStatus('iOS app coming soon!')
                 setShowDownload(true)
-            }, 1000)
-        }
+                return
+            }
 
-        return () => clearTimeout(timer)
+            setStatus('OneRoom not installed. Opening Play Store...')
+            setShowDownload(true)
+
+            if (isAndroid) {
+                window.location.href = playStoreUrl
+            }
+        }, 1400)
+
+        return () => {
+            cancelled = true
+            document.removeEventListener('visibilitychange', onVisibilityChange)
+            clearTimeout(timer)
+        }
     }, [roomId])
 
     return (
@@ -101,10 +105,12 @@ const JoinRoomPage = () => {
                             marginBottom: '8px'
                         }}>Room Code</div>
                         <div style={{
-                            fontSize: '24px',
+                            fontSize: roomId.length > 10 ? '16px' : '24px',
                             fontWeight: '700',
                             fontFamily: 'monospace',
-                            letterSpacing: '2px',
+                            letterSpacing: roomId.length > 10 ? '1px' : '2px',
+                            wordBreak: 'break-all',
+                            overflowWrap: 'anywhere',
                             color: 'var(--text-main)'
                         }}>{roomId}</div>
                     </div>
@@ -130,19 +136,35 @@ const JoinRoomPage = () => {
                 <p style={{ marginBottom: '24px', fontWeight: '500', color: 'var(--text-main)' }}>{status}</p>
 
                 {showDownload && (
-                    <a
-                        href="https://play.google.com/store/apps/details?id=com.oneroom.app&hl=en"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary"
-                        style={{
-                            display: 'inline-flex',
-                            width: 'auto',
-                            padding: '1rem 2rem'
-                        }}
-                    >
-                        {/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'Available on Android' : 'Download OneRoom'}
-                    </a>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' }}>
+                        {roomId && (
+                            <a
+                                href={`oneroom://join/${encodeURIComponent(roomId)}`}
+                                className="btn btn-primary"
+                                style={{
+                                    display: 'inline-flex',
+                                    width: 'auto',
+                                    padding: '1rem 2rem'
+                                }}
+                            >
+                                Open in OneRoom App
+                            </a>
+                        )}
+                        <a
+                            href="https://play.google.com/store/apps/details?id=com.oneroom.app&hl=en"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-primary"
+                            style={{
+                                display: 'inline-flex',
+                                width: 'auto',
+                                padding: '0.85rem 1.75rem',
+                                opacity: 0.9
+                            }}
+                        >
+                            {/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'Available on Android' : 'Download on Play Store'}
+                        </a>
+                    </div>
                 )}
             </div>
         </main>
