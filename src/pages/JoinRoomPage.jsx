@@ -10,8 +10,10 @@ const JoinRoomPage = () => {
     useEffect(() => {
         if (!roomId) return
 
-        const appScheme = `oneroom://join/${encodeURIComponent(roomId)}`
+        const encodedId = encodeURIComponent(roomId)
+        const appScheme = `oneroom://join/${encodedId}`
         const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.oneroom.app&hl=en'
+        const androidIntentUrl = `intent://join/${encodedId}#Intent;scheme=oneroom;package=com.oneroom.app;S.browser_fallback_url=${encodeURIComponent(playStoreUrl)};end`
         const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
         const isAndroid = /Android/i.test(navigator.userAgent)
 
@@ -23,10 +25,9 @@ const JoinRoomPage = () => {
         }
         document.addEventListener('visibilitychange', onVisibilityChange)
 
-        // 1. Try to open the installed app via custom scheme
-        window.location.href = appScheme
+        // Use Android Intent URL (opens installed app, or falls back to Play Store natively)
+        window.location.href = isAndroid ? androidIntentUrl : appScheme
 
-        // 2. If the app did not open, show download & auto-redirect Android to Play Store
         const timer = setTimeout(() => {
             if (cancelled || document.hidden) return
 
@@ -36,13 +37,9 @@ const JoinRoomPage = () => {
                 return
             }
 
-            setStatus('OneRoom not installed. Opening Play Store...')
+            setStatus('Tap below to open OneRoom or download from Play Store:')
             setShowDownload(true)
-
-            if (isAndroid) {
-                window.location.href = playStoreUrl
-            }
-        }, 1400)
+        }, 1200)
 
         return () => {
             cancelled = true
@@ -139,7 +136,11 @@ const JoinRoomPage = () => {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' }}>
                         {roomId && (
                             <a
-                                href={`oneroom://join/${encodeURIComponent(roomId)}`}
+                                href={
+                                    /Android/i.test(navigator.userAgent)
+                                        ? `intent://join/${encodeURIComponent(roomId)}#Intent;scheme=oneroom;package=com.oneroom.app;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=com.oneroom.app&hl=en')};end`
+                                        : `oneroom://join/${encodeURIComponent(roomId)}`
+                                }
                                 className="btn btn-primary"
                                 style={{
                                     display: 'inline-flex',
