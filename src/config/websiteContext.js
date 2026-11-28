@@ -110,8 +110,8 @@ export const WEBSITE_CONTEXT = {
   },
   support: {
     email: "care.oneroom@gmail.com",
-    phone: "+91 8279677833",
-    whatsapp: "+91 8279677833",
+    phone: "+91 7906944241",
+    whatsapp: "+91 7906944241",
     availability: "Ready to assist you with account setup, chore configuration, billing inquiries, or expense split logic."
   },
   faq: [

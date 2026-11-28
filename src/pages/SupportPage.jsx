@@ -12,7 +12,7 @@ function SupportPage() {
                         <h3>Contact Support</h3>
                         <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Have a specific issue or found a bug? Our support team is ready to assist you.</p>
                         <a href="mailto:care.oneroom@gmail.com" className="btn btn-primary" style={{ marginBottom: '1rem' }}>Email Us</a>
-                        <p style={{ marginTop: '1rem', fontWeight: '500' }}>Call/WhatsApp: +91 8279677833</p>
+                        <p style={{ marginTop: '1rem', fontWeight: '500' }}>Call/WhatsApp: +91 7906944241</p>
                     </div>
 
                     <div className="support-card" style={{ background: 'var(--bg-card)', padding: '2rem', borderRadius: 'var(--radius-lg)', textAlign: 'center', border: '1px solid var(--border)' }}>
