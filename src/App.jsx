@@ -16,6 +16,7 @@ import AboutPage from './pages/AboutPage'
 import SupportPage from './pages/SupportPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsPage from './pages/TermsPage'
+import DeleteAccountPage from './pages/DeleteAccountPage'
 import JoinRoomPage from './pages/JoinRoomPage'
 import VerifyCertificatePage from './pages/VerifyCertificatePage'
 
@@ -80,6 +81,7 @@ function App() {
         <Route path="/support" element={<SupportPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        <Route path="/delete-account" element={<DeleteAccountPage />} />
         <Route path="/join/:roomId" element={<JoinRoomPage />} />
         <Route path="/verify" element={<VerifyCertificatePage />} />
       </Routes>
