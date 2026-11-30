@@ -11,9 +11,23 @@ function VerifyCertificatePage() {
   const urlId = searchParams.get('id');
 
   const [certificateId, setCertificateId] = useState(urlId || '');
+  const [honeypot, setHoneypot] = useState('');
+  const [challenge, setChallenge] = useState(() => ({
+    a: Math.floor(Math.random() * 8) + 2,
+    b: Math.floor(Math.random() * 8) + 1,
+  }));
+  const [captchaAnswer, setCaptchaAnswer] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [certificateData, setCertificateData] = useState(null);
+
+  const refreshChallenge = () => {
+    setChallenge({
+      a: Math.floor(Math.random() * 8) + 2,
+      b: Math.floor(Math.random() * 8) + 1,
+    });
+    setCaptchaAnswer('');
+  };
 
   // Auto-verify if ID is in URL
   useEffect(() => {
@@ -56,6 +70,12 @@ function VerifyCertificatePage() {
 
   const handleVerify = (e) => {
     e.preventDefault();
+    if (honeypot.trim() !== '') return;
+    if (parseInt(captchaAnswer.trim(), 10) !== challenge.a + challenge.b) {
+      setError('Incorrect human verification answer. Please try again.');
+      refreshChallenge();
+      return;
+    }
     verifyCertificate(certificateId);
   };
 
@@ -69,6 +89,16 @@ function VerifyCertificatePage() {
 
         <div className="verify-card reveal">
           <form className="verify-form" onSubmit={handleVerify}>
+            <input
+              type="text"
+              name="company"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+            />
             <div className="form-group">
               <label htmlFor="certificateId">{t('Certificate ID')}</label>
               <input
@@ -77,6 +107,20 @@ function VerifyCertificatePage() {
                 placeholder="e.g. OR-2023-1002A"
                 value={certificateId}
                 onChange={(e) => setCertificateId(e.target.value)}
+                required
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="verifyCaptcha">
+                Human Verification: What is {challenge.a} + {challenge.b}?
+              </label>
+              <input
+                type="text"
+                inputMode="numeric"
+                id="verifyCaptcha"
+                placeholder="Enter answer"
+                value={captchaAnswer}
+                onChange={(e) => setCaptchaAnswer(e.target.value)}
                 required
               />
             </div>
