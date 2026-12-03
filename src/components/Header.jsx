@@ -73,13 +73,9 @@ function Header() {
                         <Link to="/community" className={isActive('/community') ? 'active-link' : ''}>{t('Community')}</Link>
                         
                         <div className="header-actions" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                            {user ? (
-                                <a href="/app/index.html" className="btn btn-outline login-btn" style={{ padding: '0.6rem 1.2rem', fontSize: '0.95rem' }}>{t('Dashboard')}</a>
-                            ) : (
-                                <button onClick={handleLogin} className="btn btn-outline login-btn" style={{ padding: '0.6rem 1.2rem', fontSize: '0.95rem' }}>
-                                    <span>{t('Continue on web')}</span>
-                                </button>
-                            )}
+                            <a href="/app/index.html" className="btn btn-outline login-btn" style={{ padding: '0.6rem 1.2rem', fontSize: '0.95rem' }}>
+                                <span>{user ? t('Dashboard') : t('Continue on web')}</span>
+                            </a>
                             <a href="https://play.google.com/store/apps/details?id=com.oneroom.app&hl=en" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ padding: '0.6rem 1.2rem', fontSize: '0.95rem' }}>{t('Get Started')}</a>
                         </div>
                     </div>
