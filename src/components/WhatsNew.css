@@ -1,0 +1,201 @@
+.whats-new-section {
+    padding: 5.5rem 0;
+    position: relative;
+}
+
+.whats-new-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+}
+
+.whats-new-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius-full);
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.25rem;
+}
+
+.whats-new-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+.whats-new-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.whats-new-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(203, 195, 215, 0.55);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.whats-new-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.whats-new-card.tone-purple:hover {
+    border-color: rgba(139, 92, 246, 0.45);
+}
+
+.whats-new-card.tone-terracotta:hover {
+    border-color: rgba(214, 123, 98, 0.45);
+}
+
+.whats-new-card.tone-sage:hover {
+    border-color: rgba(124, 144, 112, 0.45);
+}
+
+.whats-new-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.whats-new-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.whats-new-icon .material-symbols-outlined {
+    font-size: 1.45rem;
+}
+
+.whats-new-icon.icon-purple {
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--primary);
+}
+
+.whats-new-icon.icon-terracotta {
+    background: rgba(214, 123, 98, 0.14);
+    color: var(--terracotta);
+}
+
+.whats-new-icon.icon-sage {
+    background: rgba(124, 144, 112, 0.15);
+    color: var(--secondary);
+}
+
+.whats-new-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.28rem 0.7rem;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.whats-new-tag.tag-purple {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.whats-new-tag.tag-terracotta {
+    background: rgba(214, 123, 98, 0.14);
+    color: var(--tertiary);
+}
+
+.whats-new-tag.tag-sage {
+    background: var(--secondary-light);
+    color: var(--secondary);
+}
+
+.whats-new-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.whats-new-card p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.whats-new-cta {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(214, 123, 98, 0.08));
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.whats-new-cta-text h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.3rem;
+}
+
+.whats-new-cta-text p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin: 0;
+}
+
+.whats-new-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.whats-new-cta-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (max-width: 960px) {
+    .whats-new-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .whats-new-section {
+        padding: 4rem 0;
+    }
+
+    .whats-new-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .whats-new-cta {
+        padding: 1.5rem;
+    }
+}

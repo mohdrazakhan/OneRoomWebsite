@@ -58,11 +58,11 @@ function FeaturesBento() {
                                 <span className="material-symbols-outlined">payments</span>
                             </div>
                             <h3 className="bento-card-title">Expense Tracker</h3>
-                            <p className="bento-card-desc">Track every rupee spent. Filter by date, food, groceries and more. See who paid what, instantly.</p>
+                            <p className="bento-card-desc">Track every rupee with AI category prediction, personal impact on every card, and payment proof uploads.</p>
                             <div className="badge-wrapper">
                                 <span className="chip-tag terracotta-tag">
-                                    <span className="material-symbols-outlined chip-icon">receipt_long</span>
-                                    Receipt Scan
+                                    <span className="material-symbols-outlined chip-icon">auto_awesome</span>
+                                    AI Categories
                                 </span>
                                 <span className="chip-tag terracotta-tag">
                                     <span className="material-symbols-outlined chip-icon">sync_alt</span>

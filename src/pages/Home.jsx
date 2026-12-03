@@ -1,5 +1,6 @@
 import Hero from '../components/Hero'
 import Stats from '../components/Stats'
+import WhatsNew from '../components/WhatsNew'
 import NeutralThirdParty from '../components/NeutralThirdParty'
 import FeaturesBento from '../components/FeaturesBento'
 import Testimonials from '../components/Testimonials'
@@ -10,6 +11,7 @@ function Home() {
         <main>
             <Hero />
             <Stats />
+            <WhatsNew />
             <NeutralThirdParty />
             <FeaturesBento />
             <Testimonials />

@@ -11,8 +11,12 @@ const getSmartLocalResponse = (messageText) => {
         return "OneRoom's Chore Tracker automates household chores! You can assign tasks, rotate them automatically (e.g. weekly or daily), and the app sends automatic 'Nudge' notifications so you don't have to nag your roommates.";
     }
     
+    if (text.includes('new') || text.includes('update') || text.includes('2.1') || text.includes('latest') || text.includes('market') || text.includes('flea') || text.includes('community') || text.includes('ai')) {
+        return "Our v2.1.0 update is live on the Google Play Store! It brings the new Community Hub & Flea Market (buy/sell/giveaway + direct chat), AI Smart Category Prediction for expenses, Payment Proof uploads & history, Personal Impact per expense card, Expense Export, and faster offline-first caching!";
+    }
+
     if (text.includes('expense') || text.includes('split') || text.includes('bill') || text.includes('money') || text.includes('rent') || text.includes('pay') || text.includes('rupee') || text.includes('ledger') || text.includes('settle')) {
-        return "With the Expense Tracker, you can log household bills, split them equally or in custom ratios, and track balances. Roommates can settle balances instantly. The app acts as a 'neutral third party' to handle reminders.";
+        return "With the Expense Tracker, you can log household bills with AI-powered category prediction, split them equally or in custom ratios, see your exact personal impact on every card, and upload payment proof when settling up!";
     }
     
     if (text.includes('free') || text.includes('price') || text.includes('pricing') || text.includes('cost') || text.includes('charge') || text.includes('pay') || text.includes('premium')) {

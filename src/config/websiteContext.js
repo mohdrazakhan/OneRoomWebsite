@@ -23,7 +23,18 @@ export const WEBSITE_CONTEXT = {
   stats: {
     rating: "4.7★ (based on 14 reviews on Google Play Store)",
     downloads: "100+ downloads",
-    currentStatus: "Android App live, iOS App coming soon!"
+    currentStatus: "v2.1.0 Live on Google Play Store! iOS App coming soon!"
+  },
+  latestRelease: {
+    version: "2.1.0",
+    title: "Community Hub, AI Categories & Smarter Settlements",
+    highlights: [
+      "Community Hub & Nearby Flea Market: Buy, sell, or give away items to fellow roommates, join Public Chat, and message sellers 1-on-1.",
+      "AI Smart Category Prediction: Automatically categorizes expenses using Gemini AI and learns your room's custom preferences.",
+      "Payment Proof & History: Upload settlement screenshots/receipts when recording payments and track your complete payment history.",
+      "Personal Impact on Every Expense: Instantly see your exact share (paid vs. owed) right on each expense card.",
+      "Expense Export & Offline-First Speed: Export room expense reports, enjoy instant local caching, and smoother phone sign-in."
+    ]
   },
   features: [
     {
@@ -31,8 +42,16 @@ export const WEBSITE_CONTEXT = {
       description: "Organize cooking, cleaning, and chores. Auto-rotate chores daily/weekly. Send automatic friendly 'Nudge' notifications."
     },
     {
-      name: "Expense Tracker & Splits",
-      description: "Track every rupee, split bills equally or in custom ratios, and view balance sheets in real-time."
+      name: "Expense Tracker & AI Categories",
+      description: "Track every rupee with AI-powered category prediction, split bills equally or in custom ratios, see your personal impact on each card, and export reports."
+    },
+    {
+      name: "Payment Proof & Settlement History",
+      description: "Record settlements with uploaded payment proof screenshots and browse a transparent payment history across your room."
+    },
+    {
+      name: "Community Hub & Flea Market",
+      description: "Connect with nearby roommates in Public Chat, buy/sell/give away furniture and essentials in the Flea Market, and chat 1-on-1."
     },
     {
       name: "Expense Analytics",
@@ -44,7 +63,7 @@ export const WEBSITE_CONTEXT = {
     },
     {
       name: "Smart Dashboard & Room Join",
-      description: "Check active rooms, chores, and outstanding balances. Join roommate groups easily by sending invite links or scanning room QR codes."
+      description: "Check active rooms, chores, and outstanding balances with offline-first caching. Join roommate groups easily via invite links or QR codes."
     },
     {
       name: "Trip Wallet & Media Sharing",

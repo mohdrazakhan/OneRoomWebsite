@@ -61,45 +61,45 @@ function FeaturesPage() {
                     <div className="details-grid">
                         <div className="detail-card">
                             <div className="detail-icon-wrapper icon-sage">
-                                <span className="material-symbols-outlined">{t('receipt_long')}</span>
+                                <span className="material-symbols-outlined">{t('auto_awesome')}</span>
                             </div>
-                            <h3>{t('Receipt OCR')}</h3>
-                            <p>{t('Snap a photo of any receipt. Our AI reads the line items and suggests the right split for you.')}</p>
+                            <h3>{t('AI Smart Categories')}</h3>
+                            <p>{t('Type any expense and our Gemini-powered AI predicts the category automatically while learning your room’s custom overrides.')}</p>
+                        </div>
+                        <div className="detail-card">
+                            <div className="detail-icon-wrapper icon-terracotta">
+                                <span className="material-symbols-outlined">{t('storefront')}</span>
+                            </div>
+                            <h3>{t('Community Hub & Flea Market')}</h3>
+                            <p>{t('Buy, sell, or give away furniture and essentials to nearby roommates, join Public Chat, and message sellers 1-on-1.')}</p>
+                        </div>
+                        <div className="detail-card">
+                            <div className="detail-icon-wrapper icon-purple">
+                                <span className="material-symbols-outlined">{t('verified')}</span>
+                            </div>
+                            <h3>{t('Payment Proof & Personal Impact')}</h3>
+                            <p>{t('See your exact share on every expense card, upload settlement proof screenshots, and browse full payment history.')}</p>
+                        </div>
+                        <div className="detail-card">
+                            <div className="detail-icon-wrapper icon-sage">
+                                <span className="material-symbols-outlined">{t('download')}</span>
+                            </div>
+                            <h3>{t('Expense Export & Offline Speed')}</h3>
+                            <p>{t('Export clean room expense reports anytime, backed by offline-first local caching and faster image loading.')}</p>
                         </div>
                         <div className="detail-card">
                             <div className="detail-icon-wrapper icon-terracotta">
                                 <span className="material-symbols-outlined">{t('autorenew')}</span>
                             </div>
-                            <h3>{t('Task Rotation')}</h3>
-                            <p>{t('The "who\'s turn is it" engine automatically rotates deep cleaning, trash, and supply runs fairly.')}</p>
+                            <h3>{t('Task Rotation & Quiet Nudges')}</h3>
+                            <p>{t('Automatically rotate cooking, cleaning, and trash runs fairly—with gentle neutral reminders instead of awkward texts.')}</p>
                         </div>
                         <div className="detail-card">
                             <div className="detail-icon-wrapper icon-purple">
-                                <span className="material-symbols-outlined">{t('forum')}</span>
-                            </div>
-                            <h3>{t('Quiet Nudges')}</h3>
-                            <p>{t('Remind roommates about rent or chores without the emotional weight of a direct text.')}</p>
-                        </div>
-                        <div className="detail-card">
-                            <div className="detail-icon-wrapper icon-sage">
                                 <span className="material-symbols-outlined">{t('qr_code_scanner')}</span>
                             </div>
-                            <h3>{t('Scan QR & Link Join')}</h3>
-                            <p>{t('Invite roommates with secure links or let them scan a room QR code directly from your mobile screen to join in seconds.')}</p>
-                        </div>
-                        <div className="detail-card">
-                            <div className="detail-icon-wrapper icon-terracotta">
-                                <span className="material-symbols-outlined">{t('folder_shared')}</span>
-                            </div>
-                            <h3>{t('Trip Media Folder')}</h3>
-                            <p>{t('Share travel images and videos on trip folders. Files are stored for 30 days so members can download before it auto-deletes to optimize space.')}</p>
-                        </div>
-                        <div className="detail-card">
-                            <div className="detail-icon-wrapper icon-purple">
-                                <span className="material-symbols-outlined">{t('account_balance_wallet')}</span>
-                            </div>
-                            <h3>{t('Personal Wallet Sync')}</h3>
-                            <p>{t('Maintain your personal wallet with auto-sync features that aggregate transaction records from across all rooms and trips.')}</p>
+                            <h3>{t('QR Join, Trips & Wallet Sync')}</h3>
+                            <p>{t('Join rooms via QR code or invite link, manage shared Trip Wallets with 30-day media folders, and auto-sync your Personal Wallet.')}</p>
                         </div>
                     </div>
                 </section>

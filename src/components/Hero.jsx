@@ -96,9 +96,11 @@ function Hero() {
             <div className="container">
                 <div className="hero-content">
                     <div className="hero-text">
-                        <div className="badge">
-                            <span>{t('HARMONY FOR EVERY HOME')}</span>
-                        </div>
+                        <a href="#whats-new" className="badge update-badge">
+                            <span className="update-pill-tag">{t('v2.1 LIVE')}</span>
+                            <span>{t('Community Hub & AI Categories on Play Store')}</span>
+                            <span className="material-symbols-outlined update-arrow">arrow_forward</span>
+                        </a>
 
                         <h1 className="hero-title">
                             {t('Living  together,')}<br />

@@ -18,6 +18,50 @@ function CommunityPage() {
                     </p>
                 </header>
 
+                {/* New in v2.1: In-App Community Hub & Flea Market */}
+                <section className="community-hub-spotlight bento-shadow">
+                    <div className="community-hub-badge">
+                        <span className="material-symbols-outlined">new_releases</span>
+                        <span>{t('NEW IN ONEROOM v2.1 • LIVE ON PLAY STORE')}</span>
+                    </div>
+                    <h2>{t('Community Hub & Nearby Flea Market')}</h2>
+                    <p className="community-hub-subtitle">
+                        {t('Now built right into the OneRoom Android app! Connect with verified roommates around you, buy or sell room essentials, and chat directly.')}
+                    </p>
+                    <div className="community-hub-features">
+                        <div className="hub-feature-item">
+                            <span className="material-symbols-outlined">storefront</span>
+                            <div>
+                                <h4>{t('Roommate Flea Market')}</h4>
+                                <p>{t('Post furniture, appliances, or giveaways and browse listings from nearby roommates.')}</p>
+                            </div>
+                        </div>
+                        <div className="hub-feature-item">
+                            <span className="material-symbols-outlined">public</span>
+                            <div>
+                                <h4>{t('Public Community Chat')}</h4>
+                                <p>{t('Ask neighborhood questions, share flatmate tips, and discover local recommendations.')}</p>
+                            </div>
+                        </div>
+                        <div className="hub-feature-item">
+                            <span className="material-symbols-outlined">chat</span>
+                            <div>
+                                <h4>{t('1-on-1 Direct Messaging')}</h4>
+                                <p>{t('Message sellers or fellow roommates securely without sharing personal phone numbers.')}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a
+                        href="https://play.google.com/store/apps/details?id=com.oneroom.app&hl=en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary"
+                    >
+                        <span className="material-symbols-outlined">shop</span>
+                        <span>{t('Try Community Hub on Play Store')}</span>
+                    </a>
+                </section>
+
                 {/* Roommate Stories (Bento Grid) */}
                 <section className="stories-section">
                     <div className="community-section-title">
